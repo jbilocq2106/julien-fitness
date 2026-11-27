@@ -7,12 +7,14 @@ const DESIGN={
  S1:[['Pec Fly à la machine','drop'],['Écartés poulie vis-à-vis','37'],['Extension triceps corde','drop'],['Curl poulie basse corde','37']],
  S2:[['Face pull corde','drop'],['Curl pupitre machine','37'],['Curl marteau haltères','37'],['Extension triceps corde','drop']],
  S3:[['Pec Fly à la machine','drop'],['Écartés poulie vis-à-vis','37'],['Élévations latérales','drop'],['Curl incliné haltères','37'],['Extension triceps corde','drop']],
- S4:[['Pec Fly à la machine','37'],['Leg Curl assis','drop'],['Élévations latérales','37'],['Curl poulie basse corde','drop'],['Extension triceps corde','37']]
+ S4:[['Pec Fly à la machine','37'],['Leg Curl assis','drop'],['Élévations latérales','37'],['Curl poulie basse corde','drop'],['Extension triceps corde','37']],
+ S5:[['Curl poulie basse corde','drop'],['Extension triceps corde','37'],['Curl incliné haltères','37'],['Extension triceps barre poulie haute','drop'],['Pec Fly à la machine','drop'],['Chest press machine','37'],['Élévations latérales','drop'],['Crunch poulie','drop']]
 };
 const LABELS={classic:'Classique',drop:'Dropset','37':'3/7'};
 function recommendation(id,name){
  const pair=(DESIGN[id]||[]).find(x=>x[0]===name);
  if(!pair)return null;
+ if(id==='S5')return pair[1];
  const session=state.program?.sessions?.find(s=>s.id===id);
  const count=session?(state.sessions||[]).filter(s=>s.title===session.name).length:0;
  return count%2?(pair[1]==='drop'?'37':'drop'):pair[1];
@@ -25,6 +27,7 @@ function baseWeight(sets){
  return Number.isFinite(n)&&n>0?n:Number.isFinite(t)&&t>0?t:0;
 }
 function build(e,method){
+ const isS5=state.activeWorkout?.id==='S5';
  if(!pristine(e))return false;
  if(!e.mtNormalSets)e.mtNormalSets=JSON.parse(JSON.stringify(e.sets.filter(s=>!s.dropSet&&!s.threeSeven)));
  const normal=JSON.parse(JSON.stringify(e.mtNormalSets));
@@ -34,10 +37,10 @@ function build(e,method){
   weight:weight??'',reps:'',rir:'',done:false
  },extras||{});
  if(method==='37'){
-  const weight=base>0?Math.round(base*.75*2)/2:null;
+  const weight=base>0?Math.round(base*(isS5?1:.75)*2)/2:null;
   e.sets=[3,4,5,6,7].map((reps,idx)=>fresh(idx,reps,weight,{threeSeven:true}));
  }else if(method==='drop'){
-  e.sets=normal.concat([.75,.55].map((ratio,idx)=>fresh(
+  e.sets=normal.concat([.75,isS5?.60:.55].map((ratio,idx)=>fresh(
     normal.length+idx,'8–10',base>0?Math.round(base*ratio*2)/2:null,
     {dropSet:true,dropRatio:ratio}
   )));
@@ -52,9 +55,24 @@ function prepare(){
  w.exercises.forEach(e=>{
   const method=recommendation(w.id,e.name);
   if(!method)return;
-  if(pristine(e))build(e,method);
+  if(pristine(e)){
+   if(w.id==='S5')e.sets.forEach(s=>{
+     if(String(s.targetReps).startsWith('3/7'))s.targetReps='10–12';
+     else if(String(s.targetReps).includes(' + drop'))s.targetReps='10–12';
+   });
+   build(e,method);
+  }
   else e.mtMethod=e.sets.some(x=>x.threeSeven)?'37':e.sets.some(x=>x.dropSet)?'drop':'classic';
  });
+ if(w.id==='S5'){
+  const i=w.exercises.findIndex(e=>e.name==='Relevés de genoux chaise romaine + gainage');
+  if(i>=0&&pristine(w.exercises[i])&&w.exercises[i].sets.every(s=>!s.timedStartedAt&&!s.timedElapsedMs)){
+   const e=w.exercises[i];
+   const clone=JSON.parse(JSON.stringify(e));
+   e.name='Relevés de genoux chaise romaine';e.sets.forEach(s=>s.targetReps='12–15');
+   clone.name='Gainage';clone.sets.forEach(s=>s.targetReps='40 s');w.exercises.splice(i+1,0,clone);
+  }
+ }
  w.mtTechVersion=VERSION;
  save();
 }
