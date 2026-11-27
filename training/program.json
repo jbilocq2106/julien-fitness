@@ -1,6 +1,6 @@
 {
-  "version": 18,
-  "updated": "2026-11-20",
+  "version": 19,
+  "updated": "2026-11-27",
   "weekly_note": "3 séances ~90 min avec tapis 30–45 min, plus Full Body intensif hebdomadaire selon récupération. S1 déjà réalisée le 02/11 (historique conservé) ; commencer S2 le 03/11. Charges indicatives ; éviter extension au-dessus de la tête et soulevé de terre.",
   "sessions": [
     {
@@ -661,6 +661,192 @@
           "rest": 0,
           "note": "5,5 km/h ; inclinaison initiale environ 10 % si confortable. Cible 125–140 bpm (préférence 130–135) ; adapter pente par paliers de 1 % toutes les 2–3 min, réduire si >140, ralentir si >150. Rester capable de parler. Pas de perte abdominale localisée.",
           "coachOrder": 9
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "Séance 5 — Haut du corps intensif Drop set / 3-7 (27/11)",
+      "focus": "60 min musculation : bras, abdos, pecs et épaules ; 30–45 min cardio",
+      "day_hint": "Spéciale 27/11/2026",
+      "exercises": [
+        {
+          "name": "Curl poulie basse corde",
+          "sets": [
+            {
+              "reps": "12",
+              "weight": 27
+            },
+            {
+              "reps": "10–12",
+              "weight": 27
+            },
+            {
+              "reps": "10–12 + drop −25 % puis −40 %",
+              "weight": 27
+            }
+          ],
+          "rest": 60,
+          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
+          "coachOrder": 1
+        },
+        {
+          "name": "Extension triceps corde",
+          "sets": [
+            {
+              "reps": "3/7 : 3-4-5-6-7, pauses 15 s",
+              "weight": 32
+            }
+          ],
+          "rest": 90,
+          "note": "Charge constante, 15 secondes entre paliers. 1 cycle, éventuellement 2 si temps et récupération le permettent. Ne pas rechercher un maximum.",
+          "coachOrder": 2
+        },
+        {
+          "name": "Curl incliné haltères",
+          "sets": [
+            {
+              "reps": "3/7 : 3-4-5-6-7, pauses 15 s",
+              "weight": 10
+            }
+          ],
+          "rest": 90,
+          "note": "Charge constante, 15 secondes entre paliers. 1 cycle, éventuellement 2 si temps et récupération le permettent. Ne pas rechercher un maximum.",
+          "coachOrder": 3
+        },
+        {
+          "name": "Extension triceps barre poulie haute",
+          "sets": [
+            {
+              "reps": "12",
+              "weight": null
+            },
+            {
+              "reps": "10–12",
+              "weight": null
+            },
+            {
+              "reps": "10–12 + drop −25 % puis −40 %",
+              "weight": null
+            }
+          ],
+          "rest": 60,
+          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
+          "coachOrder": 4
+        },
+        {
+          "name": "Pec Fly à la machine",
+          "sets": [
+            {
+              "reps": "12",
+              "weight": null
+            },
+            {
+              "reps": "10–12",
+              "weight": null
+            },
+            {
+              "reps": "10–12 + drop −25 % puis −40 %",
+              "weight": null
+            }
+          ],
+          "rest": 60,
+          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
+          "coachOrder": 5
+        },
+        {
+          "name": "Chest press machine",
+          "sets": [
+            {
+              "reps": "3/7 : 3-4-5-6-7, pauses 15 s",
+              "weight": null
+            }
+          ],
+          "rest": 90,
+          "note": "Charge constante, 15 secondes entre paliers. 1 cycle, éventuellement 2 si temps et récupération le permettent. Ne pas rechercher un maximum.",
+          "coachOrder": 6
+        },
+        {
+          "name": "Élévations latérales",
+          "sets": [
+            {
+              "reps": "12",
+              "weight": 6
+            },
+            {
+              "reps": "10–12",
+              "weight": 6
+            },
+            {
+              "reps": "10–12 + drop −25 % puis −40 %",
+              "weight": 6
+            }
+          ],
+          "rest": 60,
+          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
+          "coachOrder": 7
+        },
+        {
+          "name": "Curl inversé avant-bras",
+          "sets": [
+            {
+              "reps": "12–15",
+              "weight": null
+            },
+            {
+              "reps": "12–15",
+              "weight": null
+            }
+          ],
+          "rest": 45,
+          "coachOrder": 8
+        },
+        {
+          "name": "Crunch poulie",
+          "sets": [
+            {
+              "reps": "12",
+              "weight": 64
+            },
+            {
+              "reps": "10–12",
+              "weight": 64
+            },
+            {
+              "reps": "10–12 + drop −25 % puis −40 %",
+              "weight": 64
+            }
+          ],
+          "rest": 60,
+          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
+          "coachOrder": 9
+        },
+        {
+          "name": "Relevés de genoux chaise romaine + gainage",
+          "sets": [
+            {
+              "reps": "12–15 + 40 s",
+              "weight": 0
+            },
+            {
+              "reps": "12–15 + 40 s",
+              "weight": 0
+            }
+          ],
+          "rest": 45,
+          "coachOrder": 10
+        },
+        {
+          "name": "Tapis incliné",
+          "sets": [
+            {
+              "reps": "30–45 min",
+              "weight": 0
+            }
+          ],
+          "rest": 0,
+          "note": "Environ 5,5 km/h, inclinaison adaptée, cible 125–140 bpm. 5 min progressives et 5 min retour au calme.",
+          "coachOrder": 11
         }
       ]
     }
