@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "updated": "2026-11-27",
   "weekly_note": "3 séances ~90 min avec tapis 30–45 min, plus Full Body intensif hebdomadaire selon récupération. S1 déjà réalisée le 02/11 (historique conservé) ; commencer S2 le 03/11. Charges indicatives ; éviter extension au-dessus de la tête et soulevé de terre.",
   "sessions": [
@@ -682,7 +682,7 @@
               "weight": 27
             },
             {
-              "reps": "10–12 + drop −25 % puis −40 %",
+              "reps": "10–12",
               "weight": 27
             }
           ],
@@ -694,7 +694,7 @@
           "name": "Extension triceps corde",
           "sets": [
             {
-              "reps": "3/7 : 3-4-5-6-7, pauses 15 s",
+              "reps": "10–12",
               "weight": 32
             }
           ],
@@ -706,7 +706,7 @@
           "name": "Curl incliné haltères",
           "sets": [
             {
-              "reps": "3/7 : 3-4-5-6-7, pauses 15 s",
+              "reps": "10–12",
               "weight": 10
             }
           ],
@@ -726,7 +726,7 @@
               "weight": null
             },
             {
-              "reps": "10–12 + drop −25 % puis −40 %",
+              "reps": "10–12",
               "weight": null
             }
           ],
@@ -746,7 +746,7 @@
               "weight": null
             },
             {
-              "reps": "10–12 + drop −25 % puis −40 %",
+              "reps": "10–12",
               "weight": null
             }
           ],
@@ -758,7 +758,7 @@
           "name": "Chest press machine",
           "sets": [
             {
-              "reps": "3/7 : 3-4-5-6-7, pauses 15 s",
+              "reps": "10–12",
               "weight": null
             }
           ],
@@ -778,7 +778,7 @@
               "weight": 6
             },
             {
-              "reps": "10–12 + drop −25 % puis −40 %",
+              "reps": "10–12",
               "weight": 6
             }
           ],
@@ -813,7 +813,7 @@
               "weight": 64
             },
             {
-              "reps": "10–12 + drop −25 % puis −40 %",
+              "reps": "10–12",
               "weight": 64
             }
           ],
@@ -822,19 +822,34 @@
           "coachOrder": 9
         },
         {
-          "name": "Relevés de genoux chaise romaine + gainage",
+          "name": "Relevés de genoux chaise romaine",
           "sets": [
             {
-              "reps": "12–15 + 40 s",
+              "reps": "12–15",
               "weight": 0
             },
             {
-              "reps": "12–15 + 40 s",
+              "reps": "12–15",
               "weight": 0
             }
           ],
           "rest": 45,
           "coachOrder": 10
+        },
+        {
+          "name": "Gainage",
+          "sets": [
+            {
+              "reps": "40 s",
+              "weight": 0
+            },
+            {
+              "reps": "40 s",
+              "weight": 0
+            }
+          ],
+          "rest": 45,
+          "coachOrder": 11
         },
         {
           "name": "Tapis incliné",
@@ -846,7 +861,7 @@
           ],
           "rest": 0,
           "note": "Environ 5,5 km/h, inclinaison adaptée, cible 125–140 bpm. 5 min progressives et 5 min retour au calme.",
-          "coachOrder": 11
+          "coachOrder": 12
         }
       ]
     }
