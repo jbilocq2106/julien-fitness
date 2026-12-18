@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "updated": "2026-12-18",
   "weekly_note": "Priorité à l’endurance et à la récupération. Alterner A et B, sans cumuler les méthodes.",
   "sessions": [
@@ -214,5 +214,191 @@
       ]
     }
   ],
-  "hideStandaloneCardio": true
+  "hideStandaloneCardio": true,
+  "date_override": {
+    "date": "2026-12-18",
+    "session": {
+      "id": "CYCLO-A",
+      "name": "Cyclo A · Mont-Blanc — 18 décembre",
+      "focus": "60 min vélo de spinning • pecs, bras et gainage • 2 h",
+      "day_hint": "Exception du 18 décembre. Reprise normale de l’alternance A/B ensuite.",
+      "exercises": [
+        {
+          "name": "Vélo de salle",
+          "sets": [],
+          "rest": 0,
+          "cardioDuration": 60,
+          "note": "10 min faciles, 45 min en endurance (ressenti 3–4/10, conversation possible), 5 min faciles. Cadence cible 80–90 tr/min si confortable : compte les tours d'une pédale pendant 15 s, puis multiplie par 4. FC indicative 120–140 bpm si mesurable. Aucun watt, kilomètre ni FC requis : renseigne seulement la durée réelle et le ressenti."
+        },
+        {
+          "name": "Développé incliné haltères",
+          "sets": [
+            {
+              "reps": "10",
+              "weight": null
+            },
+            {
+              "reps": "10",
+              "weight": null
+            },
+            {
+              "reps": "10",
+              "weight": null
+            }
+          ],
+          "rest": 150,
+          "note": "Charge contrôlée, deux répétitions en réserve."
+        },
+        {
+          "name": "Pec Fly à la machine",
+          "sets": [
+            {
+              "reps": "12",
+              "weight": null
+            },
+            {
+              "reps": "12",
+              "weight": null
+            },
+            {
+              "reps": "12",
+              "weight": null
+            }
+          ],
+          "rest": 120,
+          "note": "Dernière série suivie d’une baisse de charge d’environ 25 %, sans repos ; évite d’aller à l’échec.",
+          "dropSet": [
+            {
+              "ratio": 0.75,
+              "reps": "6–10"
+            }
+          ]
+        },
+        {
+          "name": "Curl haltères",
+          "sets": [
+            {
+              "reps": "3",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 1
+            },
+            {
+              "reps": "4",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 1
+            },
+            {
+              "reps": "5",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 1
+            },
+            {
+              "reps": "6",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 1
+            },
+            {
+              "reps": "7",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 1
+            },
+            {
+              "reps": "3",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 2
+            },
+            {
+              "reps": "4",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 2
+            },
+            {
+              "reps": "5",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 2
+            },
+            {
+              "reps": "6",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 2
+            },
+            {
+              "reps": "7",
+              "weight": null,
+              "threeSeven": true,
+              "threeSevenBlock": 2
+            }
+          ],
+          "rest": 120,
+          "note": "2 blocs 3/7 : 3, 4, 5, 6, 7 reps à charge constante, 15 s entre mini-séries et 2 min entre blocs. Réduis à 1 bloc si nécessaire."
+        },
+        {
+          "name": "Curl marteau haltères",
+          "sets": [
+            {
+              "reps": "12",
+              "weight": null
+            },
+            {
+              "reps": "12",
+              "weight": null
+            },
+            {
+              "reps": "12",
+              "weight": null
+            }
+          ],
+          "rest": 120,
+          "note": "Mouvement contrôlé."
+        },
+        {
+          "name": "Extension triceps corde",
+          "sets": [
+            {
+              "reps": "12",
+              "weight": null
+            },
+            {
+              "reps": "12",
+              "weight": null
+            },
+            {
+              "reps": "12",
+              "weight": null
+            }
+          ],
+          "rest": 120,
+          "note": "Dernière série suivie d’une baisse de charge de 25 %, sans repos. Garde des répétitions propres."
+        },
+        {
+          "name": "Gainage",
+          "sets": [
+            {
+              "reps": "45 s",
+              "weight": null
+            },
+            {
+              "reps": "45 s",
+              "weight": null
+            },
+            {
+              "reps": "45 s",
+              "weight": null
+            }
+          ],
+          "rest": 60,
+          "note": "45 secondes en position neutre. Arrête si la posture se dégrade."
+        }
+      ]
+    }
+  }
 }

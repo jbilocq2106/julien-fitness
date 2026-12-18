@@ -17,10 +17,20 @@ async function loadProgram(){
   const old=state.program;
   try{state.program=await fetch('program.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.json());}
   catch(e){ if(!old){document.getElementById('nextSessionName').textContent='Programme indisponible';return;} state.program=old; }
+  applyDateOverride(state.program);
   applyProgressionOverrides();
   syncActiveS3Dropsets();
   migrateV4SequenceOnce();
   renderProgram();renderHome();handleShortcutLaunch();
+}
+function applyDateOverride(program,now=new Date()){
+  const override=program?.date_override;
+  if(!override?.session)return;
+  const day=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const part=t=>day.find(x=>x.type===t)?.value;
+  if(`${part('year')}-${part('month')}-${part('day')}`!==override.date)return;
+  const i=program.sessions.findIndex(s=>s.id===override.session.id);
+  if(i>=0)program.sessions[i]=JSON.parse(JSON.stringify(override.session));
 }
 function fmt(n){return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n||0)}
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='historyView')renderHistory();if(id==='statsView')renderStatsSelect();}
@@ -293,6 +303,10 @@ function cardioSummary(row){
   if(speed)parts.push(`${speed.toFixed(1).replace('.',',')} km/h`);
   if(duration)parts.push(`${Math.round(duration/60)} min`);
   if(km)parts.push(`${km.toFixed(2).replace('.',',')} km`);
+  if(num(row.avg_hr_bpm))parts.push(`${num(row.avg_hr_bpm)} bpm`);
+  if(num(row.cadence_rpm))parts.push(`${num(row.cadence_rpm)} tr/min (est.)`);
+  if(num(row.avg_power_w))parts.push(`${num(row.avg_power_w)} W`);
+  if(num(row.rpe))parts.push(`Ressenti ${num(row.rpe)}/10`);
   return parts.join(' • ')||'Cardio enregistré';
 }
 function recalculateProgressionFromWorkout(w){
@@ -469,7 +483,7 @@ function renderProgram(){
     exercises:s.exercises.map(e=>({
       name:e.name,note:e.note||'',rest:e.rest,superset:e.superset||null,autoTarget:e.autoTarget||null,
       cardio:isCardioName(e.name)?parseCardioDefaults(e):null,
-      sets:e.sets.map((x,i)=>({i:i+1,targetReps:x.reps,targetWeight:x.weight,weight:x.weight??'',reps:'',rir:'',done:false})).concat(makeDropSets(e))
+      sets:e.sets.map((x,i)=>({i:i+1,targetReps:x.reps,targetWeight:x.weight,weight:x.weight??'',reps:'',rir:'',done:false,...(x.threeSeven?{threeSeven:true,threeSevenBlock:x.threeSevenBlock||1}:{})})).concat(makeDropSets(e))
     }))
   };
   save();renderWorkout();showView('workoutView');startWorkoutClock();
@@ -529,8 +543,12 @@ function renderWorkout(){
           ${normText(e.name)==='velo de salle'?'':`<label>Inclinaison %<input inputmode="decimal" data-cardio="incline" value="${esc(e.cardio?.incline||'')}" placeholder="12"></label>
           <label>Vitesse km/h<input inputmode="decimal" data-cardio="speed" value="${esc(e.cardio?.speed||'')}" placeholder="5,5"></label>`}
           <label>Durée min<input inputmode="decimal" data-cardio="duration" value="${esc(e.cardio?.duration||'')}" placeholder="40"></label>
-          <label>Distance km<input inputmode="decimal" data-cardio="distance" value="${esc(e.cardio?.distance||'')}" placeholder="3,7"></label>
+          <label>Distance km<input inputmode="decimal" data-cardio="distance" value="${esc(e.cardio?.distance||'')}" placeholder="${normText(e.name)==='velo de salle'?'facultatif':'3,7'}"></label>
            <label>FC moyenne (bpm)<input type="number" inputmode="numeric" min="40" max="230" data-cardio="avgHr" value="${esc(e.cardio?.avgHr||'')}" placeholder="facultatif"></label>
+          ${normText(e.name)==='velo de salle'?`<label>Cadence estimée (tr/min)<input type="number" inputmode="numeric" min="1" max="250" data-cardio="cadence" value="${esc(e.cardio?.cadence||'')}" placeholder="facultatif"></label>
+          <label>Puissance moyenne (W)<input type="number" inputmode="numeric" min="1" max="2000" data-cardio="avgPower" value="${esc(e.cardio?.avgPower||'')}" placeholder="facultatif"></label>
+          <label>Ressenti / 10<input type="number" inputmode="numeric" min="1" max="10" data-cardio="rpe" value="${esc(e.cardio?.rpe||'')}" placeholder="3–4"></label>
+          <p class="muted" style="grid-column:1/-1">Cadence : tours d’une pédale en 15 s × 4. Si le vélo n’affiche rien, durée réelle et ressenti suffisent.</p>`:''}
         </div>
         <button class="cardio-done ${e.cardio?.done?'primary':'secondary'}" data-cardio-done="${ei}">${e.cardio?.done?'✓ Cardio validé':'Valider le cardio'}</button>
       `:`
@@ -566,7 +584,7 @@ function renderWorkout(){
       });
     }
     save();renderWorkout();
-    if(s.done&&s.threeSeven&&e.sets.slice(+row.dataset.s+1).some(x=>x.threeSeven))startTimer(15);
+    if(s.done&&s.threeSeven&&e.sets.slice(+row.dataset.s+1,+row.dataset.s+2).some(x=>x.threeSeven&&(x.threeSevenBlock||1)===(s.threeSevenBlock||1)))startTimer(15);
     else if(s.done&&e.rest&&shouldStartRestAfter(ei)&&!e.sets[+row.dataset.s+1]?.dropSet)startTimer(e.rest);
   });
   document.querySelectorAll('[data-cardio]').forEach(inp=>inp.onchange=(ev)=>{
@@ -619,7 +637,7 @@ document.getElementById('finishWorkoutBtn').onclick=()=>{
         title,start_time:start.toISOString(),end_time:end.toISOString(),description:'My Training',
         exercise_title:e.name,superset_id:'',exercise_notes:e.note,set_index:0,set_type:'cardio',
         weight_kg:0,reps:0,distance_km:distance||'',duration_seconds:durationMin?durationMin*60:'',
-        speed_kmh:speed||'',incline_percent:incline||'',avg_hr_bpm:(num(e.cardio.avgHr)>=40&&num(e.cardio.avgHr)<=230)?num(e.cardio.avgHr):'',rpe:'',rir:'',exercise_order:exerciseIndex+1
+        speed_kmh:speed||'',incline_percent:incline||'',avg_hr_bpm:(num(e.cardio.avgHr)>=40&&num(e.cardio.avgHr)<=230)?num(e.cardio.avgHr):'',cadence_rpm:(num(e.cardio.cadence)>0&&num(e.cardio.cadence)<=250)?num(e.cardio.cadence):'',avg_power_w:(num(e.cardio.avgPower)>0&&num(e.cardio.avgPower)<=2000)?num(e.cardio.avgPower):'',rpe:(num(e.cardio.rpe)>=1&&num(e.cardio.rpe)<=10)?num(e.cardio.rpe):'',rir:'',exercise_order:exerciseIndex+1
       });
     }
     e.sets.filter(s=>s.done&&(num(s.reps)>0||num(s.durationSeconds)>0)).forEach((s,i)=>state.history.unshift({
