@@ -19,10 +19,12 @@ async function loadProgram(){
   catch(e){ if(!old){document.getElementById('nextSessionName').textContent='Programme indisponible';return;} state.program=old; }
   applyDateOverride(state.program);
   syncTodayCycloBike();
+  syncCycloInclineCurl();
   applyProgressionOverrides();
   syncActiveS3Dropsets();
   migrateV4SequenceOnce();
   renderProgram();renderHome();handleShortcutLaunch();
+  handleBikeImport();
 }
 function parisDay(now=new Date()){
   const day=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
@@ -51,6 +53,69 @@ function syncTodayCycloBike(){
   bike.cardio.cycloTargetRevision=23;
   save();renderWorkout();
 }
+function syncCycloInclineCurl(){
+  const w=state.activeWorkout;
+  if(!w||!['CYCLO-A','CYCLO-B'].includes(w.id))return;
+  const e=w.exercises.find(ex=>normText(ex.name)==='curl halteres');
+  if(!e||e.sets.some(s=>s.done||String(s.reps??'').trim()||Number(s.durationSeconds)))return;
+  e.name='Curl incliné haltères';
+  e.note=(e.note||'')+' Banc incliné, bras relâchés, mouvement contrôlé sans élan.';
+  // Les séries, les charges éventuellement saisies et les méthodes 3/7 sont conservées. Ajuste la charge au nouvel exercice.
+  save();renderWorkout();
+}
+function parseBikeImport(hash){
+  const prefix='#velo-import=';
+  if(!hash.startsWith(prefix)||hash.length>5000)return null;
+  let p;try{p=JSON.parse(decodeURIComponent(hash.slice(prefix.length)));}catch(e){return null;}
+  if(!p||!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||typeof p.minutes!=='number'||p.minutes<1||p.minutes>600||
+     typeof p.rpe!=='number'||p.rpe<1||p.rpe>10||!Array.isArray(p.s)||p.s.length>50)return null;
+  let last=-1;
+  const valid=p.s.every(row=>{
+    if(!Array.isArray(row)||row.length!==8||!Number.isFinite(row[0])||row[0]<last||row[0]>p.minutes)return false;
+    last=row[0];
+    const max=[p.minutes,100,2000,2000,250,250,230,100];
+    return row.every((x,j)=>x===null&&j!==0||typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=max[j]);
+  });
+  return valid?p:null;
+}
+function bikeSampleLines(samples){
+  if(!Array.isArray(samples))return [];
+  const rng=(a,b)=>a==null?'':b!=null&&b!==a?a+'–'+b:String(a);
+  return samples.map(([t,l,w1,w2,r1,r2,bpm,next])=>[
+    t+' min',l==null?'':'niv. '+l,w1==null?'':rng(w1,w2)+' W',r1==null?'':rng(r1,r2)+' RPM',
+    bpm==null?'':bpm+' bpm',next==null?'':'puis niv. '+next
+  ].filter(Boolean).join(' · '));
+}
+function handleBikeImport(){
+  if(!location.hash.startsWith('#velo-import='))return;
+  const payload=parseBikeImport(location.hash);
+  const clear=()=>history.replaceState(null,'',location.pathname+location.search);
+  if(!payload){clear();alert('Lien vélo invalide. Aucune donnée modifiée.');return;}
+  const w=state.activeWorkout;
+  const active=w&&['CYCLO-A','CYCLO-B'].includes(w.id)&&!w.testMode&&parisDay(new Date(w.started))===payload.date
+    ?w.exercises.find(e=>normText(e.name)==='velo de salle'&&e.cardio):null;
+  const records=(state.history||[]).filter(r=>r.set_type==='cardio'&&normText(r.exercise_title)==='velo de salle'&&
+    normText(r.title).includes('cyclo')&&r.start_time&&Number.isFinite(Date.parse(r.start_time))&&parisDay(new Date(r.start_time))===payload.date);
+  if(!active&&records.length!==1){clear();alert('Aucune séance Cyclo unique de cette date sur cet appareil. Ouvre ta séance sur ton téléphone puis retente le lien. Rien n’a été modifié.');return;}
+  const name=active?w.name:records[0].title;
+  if(!confirm('Importer le vélo dans '+name+' ?\n'+payload.minutes+' min · difficulté '+payload.rpe+'/10 · '+payload.s.length+' relevés. Les autres exercices et les moyennes déjà saisies restent inchangés.')){clear();return;}
+  if(active){
+    active.cardio.duration=String(payload.minutes);
+    active.cardio.rpe=String(payload.rpe);
+    active.cardio.samples=payload.s;
+    save();renderWorkout();showView('workoutView');
+  }else{
+    const row=records[0];
+    row.duration_seconds=payload.minutes*60;
+    row.rpe=payload.rpe;
+    row.cardio_samples=payload.s;
+    save();renderHome();renderHistory();
+    openWorkoutDetail((row.title||'')+'|'+(row.start_time||''));
+  }
+  clear();
+  alert('Données vélo importées. Les relevés sont visibles dans la séance et seront conservés dans l’historique.');
+}
+window.addEventListener('hashchange',()=>{if(state.program)handleBikeImport();});
 function fmt(n){return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n||0)}
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='historyView')renderHistory();if(id==='statsView')renderStatsSelect();}
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
@@ -416,7 +481,7 @@ function openWorkoutDetail(key){
         '</div></div>';
     }
     if(cardio){
-      return `<div class="history-exercise"><h3>${esc(name)}</h3><div class="cardio-history">${esc(cardioSummary(sets[0]))}</div></div>`;
+      return `<div class="history-exercise"><h3>${esc(name)}</h3><div class="cardio-history">${esc(cardioSummary(sets[0]))}</div>${bikeSampleLines(sets[0].cardio_samples).map(line=>`<div class="muted">${esc(line)}</div>`).join('')}</div>`;
     }
 
     return `<div class="history-exercise">
@@ -567,9 +632,10 @@ function renderWorkout(){
            <label>FC moyenne (bpm)<input type="number" inputmode="numeric" min="40" max="230" data-cardio="avgHr" value="${esc(e.cardio?.avgHr||'')}" placeholder="facultatif"></label>
           ${normText(e.name)==='velo de salle'?`<label>Cadence estimée (tr/min)<input type="number" inputmode="numeric" min="1" max="250" data-cardio="cadence" value="${esc(e.cardio?.cadence||'')}" placeholder="facultatif"></label>
           <label>Puissance moyenne (W)<input type="number" inputmode="numeric" min="1" max="2000" data-cardio="avgPower" value="${esc(e.cardio?.avgPower||'')}" placeholder="facultatif"></label>
-          <label>Ressenti / 10<input type="number" inputmode="numeric" min="1" max="10" data-cardio="rpe" value="${esc(e.cardio?.rpe||'')}" placeholder="3–4"></label>
+          <label>Ressenti / 10<input type="number" inputmode="numeric" min="1" max="10" step="0.5" data-cardio="rpe" value="${esc(e.cardio?.rpe||'')}" placeholder="3–4"></label>
           <p class="muted" style="grid-column:1/-1">Cadence : tours d’une pédale en 15 s × 4. Si le vélo n’affiche rien, durée réelle et ressenti suffisent.</p>`:''}
         </div>
+        ${bikeSampleLines(e.cardio?.samples).length?`<div class="exercise-note"><strong>Relevés vélo</strong>${bikeSampleLines(e.cardio.samples).map(line=>`<div>${esc(line)}</div>`).join('')}</div>`:''}
         <button class="cardio-done ${e.cardio?.done?'primary':'secondary'}" data-cardio-done="${ei}">${e.cardio?.done?'✓ Cardio validé':'Valider le cardio'}</button>
       `:`
         <div class="set-head ${showRir?'v4-set-head':'rir-hidden-head'}">
@@ -657,7 +723,7 @@ document.getElementById('finishWorkoutBtn').onclick=()=>{
         title,start_time:start.toISOString(),end_time:end.toISOString(),description:'My Training',
         exercise_title:e.name,superset_id:'',exercise_notes:e.note,set_index:0,set_type:'cardio',
         weight_kg:0,reps:0,distance_km:distance||'',duration_seconds:durationMin?durationMin*60:'',
-        speed_kmh:speed||'',incline_percent:incline||'',avg_hr_bpm:(num(e.cardio.avgHr)>=40&&num(e.cardio.avgHr)<=230)?num(e.cardio.avgHr):'',cadence_rpm:(num(e.cardio.cadence)>0&&num(e.cardio.cadence)<=250)?num(e.cardio.cadence):'',avg_power_w:(num(e.cardio.avgPower)>0&&num(e.cardio.avgPower)<=2000)?num(e.cardio.avgPower):'',rpe:(num(e.cardio.rpe)>=1&&num(e.cardio.rpe)<=10)?num(e.cardio.rpe):'',rir:'',exercise_order:exerciseIndex+1
+        speed_kmh:speed||'',incline_percent:incline||'',avg_hr_bpm:(num(e.cardio.avgHr)>=40&&num(e.cardio.avgHr)<=230)?num(e.cardio.avgHr):'',cadence_rpm:(num(e.cardio.cadence)>0&&num(e.cardio.cadence)<=250)?num(e.cardio.cadence):'',avg_power_w:(num(e.cardio.avgPower)>0&&num(e.cardio.avgPower)<=2000)?num(e.cardio.avgPower):'',cardio_samples:e.cardio.samples||[],rpe:(num(e.cardio.rpe)>=1&&num(e.cardio.rpe)<=10)?num(e.cardio.rpe):'',rir:'',exercise_order:exerciseIndex+1
       });
     }
     e.sets.filter(s=>s.done&&(num(s.reps)>0||num(s.durationSeconds)>0)).forEach((s,i)=>state.history.unshift({

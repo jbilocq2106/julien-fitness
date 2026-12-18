@@ -5,7 +5,7 @@
 const VERSION='v114';
 const DESIGN={
  'CYCLO-A':[['Extension triceps corde','drop']],
- 'CYCLO-B':[['Curl haltères','37']],
+ 'CYCLO-B':[['Curl incliné haltères','37']],
  S1:[['Pec Fly à la machine','drop'],['Écartés poulie vis-à-vis','37'],['Extension triceps corde','drop'],['Curl poulie basse corde','37']],
  S2:[['Face pull corde','drop'],['Curl pupitre machine','37'],['Curl marteau haltères','37'],['Extension triceps corde','drop']],
  S3:[['Pec Fly à la machine','drop'],['Écartés poulie vis-à-vis','37'],['Élévations latérales','drop'],['Curl incliné haltères','37'],['Extension triceps corde','drop']],

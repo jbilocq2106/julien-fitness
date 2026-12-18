@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "updated": "2026-12-18",
   "weekly_note": "Priorité à l’endurance et à la récupération. Alterner A et B, sans cumuler les méthodes.",
   "sessions": [
@@ -36,7 +36,7 @@
           "note": "Mouvement contrôlé ; garde deux répétitions en réserve."
         },
         {
-          "name": "Curl haltères",
+          "name": "Curl incliné haltères",
           "sets": [
             {
               "reps": "10–12",
@@ -52,7 +52,7 @@
             }
           ],
           "rest": 75,
-          "note": "Garde deux répétitions en réserve.",
+          "note": "Garde deux répétitions en réserve. Banc incliné, bras relâchés, mouvement contrôlé sans élan.",
           "superset": "A"
         },
         {
@@ -142,7 +142,7 @@
           "note": "Mouvement contrôlé ; garde deux répétitions en réserve."
         },
         {
-          "name": "Curl haltères",
+          "name": "Curl incliné haltères",
           "sets": [
             {
               "reps": "10–12",
@@ -158,7 +158,7 @@
             }
           ],
           "rest": 75,
-          "note": "Un seul bloc : 3, 4, 5, 6, 7 répétitions à charge constante ; 15 secondes entre les mini-séries. Commence plus léger que sur tes séries habituelles. Si tu es fatigué, choisis Classique."
+          "note": "Un seul bloc : 3, 4, 5, 6, 7 répétitions à charge constante ; 15 secondes entre les mini-séries. Commence plus léger que sur tes séries habituelles. Si tu es fatigué, choisis Classique. Banc incliné, bras relâchés, mouvement contrôlé sans élan."
         },
         {
           "name": "Extension triceps corde",
@@ -275,7 +275,7 @@
           ]
         },
         {
-          "name": "Curl haltères",
+          "name": "Curl incliné haltères",
           "sets": [
             {
               "reps": "3",
@@ -339,7 +339,7 @@
             }
           ],
           "rest": 120,
-          "note": "2 blocs 3/7 : 3, 4, 5, 6, 7 reps à charge constante, 15 s entre mini-séries et 2 min entre blocs. Réduis à 1 bloc si nécessaire."
+          "note": "2 blocs 3/7 : 3, 4, 5, 6, 7 reps à charge constante, 15 s entre mini-séries et 2 min entre blocs. Réduis à 1 bloc si nécessaire. Banc incliné, bras relâchés, mouvement contrôlé sans élan."
         },
         {
           "name": "Curl marteau haltères",
