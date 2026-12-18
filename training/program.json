@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "updated": "2026-12-18",
   "weekly_note": "Priorité à l’endurance et à la récupération. Alterner A et B, sans cumuler les méthodes.",
   "sessions": [
@@ -220,7 +220,7 @@
     "session": {
       "id": "CYCLO-A",
       "name": "Cyclo A · Mont-Blanc — 18 décembre",
-      "focus": "60 min vélo de spinning • pecs, bras et gainage • 2 h",
+      "focus": "Vélo 1 h (60 min) • pecs, bras et gainage • 2 h",
       "day_hint": "Exception du 18 décembre. Reprise normale de l’alternance A/B ensuite.",
       "exercises": [
         {
@@ -398,7 +398,8 @@
           "rest": 60,
           "note": "45 secondes en position neutre. Arrête si la posture se dégrade."
         }
-      ]
+      ],
+      "fixedDuration": true
     }
   }
 }

@@ -106,7 +106,7 @@ function mtAdaptSession(session,targetMinutes){
   const s=JSON.parse(JSON.stringify(session));
   const original=mtEstimateSession(s);
   const changes={setsRemoved:0,exercisesRemoved:0,cardioMinutesRemoved:0};
-  if(!targetMinutes||targetMinutes>=original-2){
+  if(s.fixedDuration||!targetMinutes||targetMinutes>=original-2){
     return {session:s,original,estimate:original,changes};
   }
   const over=()=>mtEstimateSession(s)>targetMinutes+2;
@@ -248,7 +248,7 @@ const mtOriginalRenderProgram=renderProgram;
 renderProgram=function(){
   if(!state.program)return;
   document.getElementById('programCards').innerHTML=state.program.sessions.map(baseSession=>{
-    const target=mtDurationTargets[baseSession.id];
+    const target=baseSession.fixedDuration?0:mtDurationTargets[baseSession.id];
     const result=target?mtAdaptSession(baseSession,target):{
       session:baseSession,
       original:mtEstimateSession(baseSession),
@@ -276,12 +276,12 @@ renderProgram=function(){
           ${adapted?`<div class="duration-adapted">Programme complet ≈ ${mtDurationLabel(result.original)} • ${mtChangesText(result)}</div>`:
             `<div class="duration-adapted">Estimation avec temps de repos, changements de poste et cardio.</div>`}
         </div>
-        <button class="ghost duration-edit" onclick="mtSetDurationTarget('${baseSession.id}')">${target?'Modifier':'Adapter'}</button>
+        ${baseSession.fixedDuration?'<span class="badge">Vélo : 1 h</span>':`<button class="ghost duration-edit" onclick="mtSetDurationTarget('${baseSession.id}')">${target?'Modifier':'Adapter'}</button>`}
       </div>
 
       ${s.exercises.map(e=>{
         const g=exerciseGuide(e.name);
-        const targetText=e.sets?.map(x=>x.weight?`${x.weight}×${x.reps}`:x.reps).join(' / ')||'';
+        const targetText=isCardioName(e.name)&&mtCardioMinutes(e)>0?`${mtCardioMinutes(e)} min (${mtDurationLabel(mtCardioMinutes(e))})`:e.sets?.map(x=>x.weight?`${x.weight}×${x.reps}`:x.reps).join(' / ')||'';
         return `<div class="exercise-row program-exercise-row">
           <button class="video-mini program-demo-btn" type="button"
             onclick="mtOpenExerciseDemo('${encodeURIComponent(e.name)}')"
@@ -305,7 +305,7 @@ window.renderProgram=renderProgram;
 const mtOriginalStartWorkout=startWorkout;
 startWorkout=function(id,testMode=false){
   const target=mtDurationTargets[id];
-  if(!target)return mtOriginalStartWorkout(id,testMode);
+  if(!target||getSession(id)?.fixedDuration)return mtOriginalStartWorkout(id,testMode);
   const idx=state.program?.sessions?.findIndex(s=>s.id===id);
   if(idx==null||idx<0)return mtOriginalStartWorkout(id,testMode);
   const original=state.program.sessions[idx];

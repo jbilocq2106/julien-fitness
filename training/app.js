@@ -18,19 +18,38 @@ async function loadProgram(){
   try{state.program=await fetch('program.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.json());}
   catch(e){ if(!old){document.getElementById('nextSessionName').textContent='Programme indisponible';return;} state.program=old; }
   applyDateOverride(state.program);
+  syncTodayCycloBike();
   applyProgressionOverrides();
   syncActiveS3Dropsets();
   migrateV4SequenceOnce();
   renderProgram();renderHome();handleShortcutLaunch();
 }
-function applyDateOverride(program,now=new Date()){
-  const override=program?.date_override;
-  if(!override?.session)return;
+function parisDay(now=new Date()){
   const day=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
   const part=t=>day.find(x=>x.type===t)?.value;
-  if(`${part('year')}-${part('month')}-${part('day')}`!==override.date)return;
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+function applyDateOverride(program,now=new Date()){
+  const override=program?.date_override;
+  if(!override?.session||parisDay(now)!==override.date)return;
   const i=program.sessions.findIndex(s=>s.id===override.session.id);
   if(i>=0)program.sessions[i]=JSON.parse(JSON.stringify(override.session));
+}
+function syncTodayCycloBike(){
+  const override=state.program?.date_override;
+  if(!override?.session||parisDay()!==override.date)return;
+  const planned=override.session.exercises.find(e=>normText(e.name)==='velo de salle');
+  const w=state.activeWorkout;
+  if(!planned||!w||!['CYCLO-A','CYCLO-B'].includes(w.id)||parisDay(new Date(w.started))!==override.date)return;
+  const bike=w.exercises.find(e=>normText(e.name)==='velo de salle'&&e.cardio);
+  if(!bike||bike.cardio.done||bike.cardio.cycloTargetRevision===23)return;
+  // Correct old pre-filled plans once; keep all entered data, completed sets and history.
+  bike.note=planned.note;
+  bike.cardio.plannedDuration=String(planned.cardioDuration);
+  const hasMeasurements=['distance','avgHr','cadence','avgPower','rpe'].some(k=>String(bike.cardio[k]??'').trim()!=='');
+  if(!hasMeasurements)bike.cardio.duration=String(planned.cardioDuration);
+  bike.cardio.cycloTargetRevision=23;
+  save();renderWorkout();
 }
 function fmt(n){return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n||0)}
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='historyView')renderHistory();if(id==='statsView')renderStatsSelect();}
@@ -283,6 +302,7 @@ function parseCardioDefaults(e){
     speed:speed?String(speed).replace(',','.'):'',
     incline:incline?String(incline).replace(',','.'):'',
     duration:e.cardioDuration?String(e.cardioDuration):'',
+    plannedDuration:e.cardioDuration?String(e.cardioDuration):'',
     distance:'',
     done:false
   };
@@ -542,7 +562,7 @@ function renderWorkout(){
         <div class="cardio-grid" data-e="${ei}">
           ${normText(e.name)==='velo de salle'?'':`<label>Inclinaison %<input inputmode="decimal" data-cardio="incline" value="${esc(e.cardio?.incline||'')}" placeholder="12"></label>
           <label>Vitesse km/h<input inputmode="decimal" data-cardio="speed" value="${esc(e.cardio?.speed||'')}" placeholder="5,5"></label>`}
-          <label>Durée min<input inputmode="decimal" data-cardio="duration" value="${esc(e.cardio?.duration||'')}" placeholder="40"></label>
+          <label>Durée réelle (min)${e.cardio?.plannedDuration?` · objectif ${esc(e.cardio.plannedDuration)} min`:''}<input inputmode="decimal" data-cardio="duration" value="${esc(e.cardio?.duration||'')}" placeholder="40"></label>
           <label>Distance km<input inputmode="decimal" data-cardio="distance" value="${esc(e.cardio?.distance||'')}" placeholder="${normText(e.name)==='velo de salle'?'facultatif':'3,7'}"></label>
            <label>FC moyenne (bpm)<input type="number" inputmode="numeric" min="40" max="230" data-cardio="avgHr" value="${esc(e.cardio?.avgHr||'')}" placeholder="facultatif"></label>
           ${normText(e.name)==='velo de salle'?`<label>Cadence estimée (tr/min)<input type="number" inputmode="numeric" min="1" max="250" data-cardio="cadence" value="${esc(e.cardio?.cadence||'')}" placeholder="facultatif"></label>
