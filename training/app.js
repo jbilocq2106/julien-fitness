@@ -176,7 +176,55 @@ function handleCycloImport(){
   if(!state.activeWorkout){showView('historyView');openWorkoutDetail(title+'|'+start);}
   alert('Séance complète enregistrée. Les relevés du vélo, les séries et le gainage sont dans l’historique.');
 }
+// Correction locale ciblée : un seul bloc 3/7, sans réimporter une séance.
+function isUnilateralPec37(name){
+  const n=normText(String(name||''));
+  return /(pec|fly|ecarte)/.test(n)&&/(unilateral|un bras|1 bras)/.test(n);
+}
+function correctedPec37Rows(rows){
+  const sorted=[...rows].sort((a,b)=>Number(a.set_index||0)-Number(b.set_index||0));
+  const reps=[3,4,5,6,7];
+  let first=sorted.findIndex((r,i)=>reps.every((n,j)=>Number(sorted[i+j]?.reps)===n));
+  const source=first>=0?sorted.slice(first,first+5):null;
+  const seed=sorted[0];
+  const note='Un seul bloc 3/7 par bras (3, 4, 5, 6, 7 répétitions).';
+  return reps.map((n,i)=>{
+    const row={...(source?source[i]:seed),set_index:i,set_type:'3-7',three_seven_block:1,reps:n,exercise_notes:note};
+    if(!source){row.rir='';row.rpe='';delete row.technique_quality;delete row.technique_set;}
+    return row;
+  });
+}
+function handlePec37Correction(){
+  const prefix='#corriger-pec37=';
+  if(!location.hash.startsWith(prefix))return false;
+  const date=location.hash.slice(prefix.length);
+  const clear=()=>history.replaceState(null,'',location.pathname+location.search);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){clear();alert('Date de correction invalide. Rien n’a été modifié.');return true;}
+  const groups=uniqueWorkouts(state.history).filter(g=>normText(g.title).includes('cyclo')&&g.start_time&&Number.isFinite(Date.parse(g.start_time))&&parisDay(new Date(g.start_time))===date);
+  if(groups.length!==1){clear();alert('Aucune séance Cyclo unique de cette date dans cet historique local. Rien n’a été modifié.');return true;}
+  const group=groups[0];
+  const rows=group.rows.filter(r=>isUnilateralPec37(r.exercise_title));
+  if(!rows.length||new Set(rows.map(r=>r.exercise_title)).size!==1||rows.some(r=>r.set_type==='cardio'||r.set_type==='timed')){clear();alert('Écartés pectoraux unilatéraux introuvables ou ambigus. Rien n’a été modifié.');return true;}
+  const fixed=correctedPec37Rows(rows);
+  if(!confirm('Corriger uniquement « '+rows[0].exercise_title+' » dans la séance du '+date+' ?\\nUn seul bloc 3/7 par bras. Le vélo et tous les autres exercices restent strictement inchangés.')){clear();return true;}
+  const indexes=new Set(rows);
+  const previousHistory=state.history,previousSessions=state.sessions;
+  let inserted=false;
+  state.history=previousHistory.flatMap(r=>{
+    if(!indexes.has(r))return [r];
+    if(inserted)return [];
+    inserted=true;return fixed;
+  });
+  const correctedGroup=group.rows.filter(r=>!indexes.has(r)).concat(fixed);
+  state.sessions=previousSessions.map(s=>s.title===group.title&&s.start===group.start_time?{...s,completedSets:correctedGroup.filter(r=>r.set_type!=='cardio').length}:s);
+  try{save();}catch(e){state.history=previousHistory;state.sessions=previousSessions;clear();alert('Correction non enregistrée. Rien n’a été modifié.');return true;}
+  clear();renderHome();showView('historyView');openWorkoutDetail(group.key);
+  alert('Correction enregistrée : un seul bloc 3/7 par bras. Les autres exercices et séances sont inchangés.');
+  return true;
+}
+
 function handleBikeImport(){
+  if(handlePec37Correction())return;
   if(location.hash.startsWith('#cyclo-import=')){handleCycloImport();return;}
   if(!location.hash.startsWith('#velo-import='))return;
   const payload=parseBikeImport(location.hash);
