@@ -86,7 +86,98 @@ function bikeSampleLines(samples){
     bpm==null?'':bpm+' bpm',next==null?'':'puis niv. '+next
   ].filter(Boolean).join(' · '));
 }
+function parseCycloImport(hash){
+  const prefix='#cyclo-import=';
+  if(!hash.startsWith(prefix)||hash.length>9000)return null;
+  let p;try{p=JSON.parse(decodeURIComponent(hash.slice(prefix.length)));}catch(e){return null;}
+  if(!p||!parseBikeImport('#velo-import='+encodeURIComponent(JSON.stringify(p)))||
+     !/^\d{2}:\d{2}$/.test(p.startHint||'')||!Array.isArray(p.strength)||p.strength.length<1||p.strength.length>20)return null;
+  if(!p.strength.every(e=>e&&typeof e.name==='string'&&e.name.length>0&&e.name.length<=100&&
+      (e.note==null||typeof e.note==='string'&&e.note.length<=300)&&Array.isArray(e.sets)&&e.sets.length>0&&e.sets.length<=50&&
+      e.sets.every(x=>Array.isArray(x)&&x.length===4&&
+        ((Number.isFinite(x[0])&&x[0]>0&&x[0]<=300&&x[2]===null)||(x[0]===null&&Number.isFinite(x[2])&&x[2]>0&&x[2]<=3600))&&
+        (x[1]===null||Number.isFinite(x[1])&&x[1]>=0&&x[1]<=1000)&&
+        (x[3]===null||Number.isInteger(x[3])&&x[3]>=1&&x[3]<=20))))return null;
+  return p;
+}
+function cycloExerciseKey(name){
+  const n=normText(name).trim();
+  if(n==='velo de salle'||n==='spinning')return 'bike';
+  if(/triceps/.test(n)&&/barre v/.test(n))return 'triceps-v';
+  if(/(ecarte|pec|fly)/.test(n)&&/poulie/.test(n)&&/(unilateral|un bras|1 bras)/.test(n))return 'pec-unilateral';
+  if(/curl/.test(n)&&/serveur/.test(n))return 'waiter-curl';
+  if(n==='gainage'||n==='planche')return 'plank';
+  return n;
+}
+function serializeOtherCycloSet(e,s,index,order,base){
+  return {...base,exercise_title:e.name,exercise_notes:e.note||'',superset_id:e.superset||'',set_index:index,exercise_order:order,
+    set_type:num(s.durationSeconds)>0?'timed':s.threeSeven?'3-7':s.dropSet?'drop':'normal',
+    duration_seconds:num(s.durationSeconds)>0?Math.round(num(s.durationSeconds)):'',
+    weight_kg:num(s.durationSeconds)>0?0:String(s.weight??'').trim()===''?'':num(s.weight),
+    reps:num(s.durationSeconds)>0?0:num(s.reps),rir:String(s.rir??''),rpe:''};
+}
+function handleCycloImport(){
+  if(!location.hash.startsWith('#cyclo-import='))return;
+  const p=parseCycloImport(location.hash);
+  const clear=()=>history.replaceState(null,'',location.pathname+location.search);
+  if(!p){clear();alert('Lien séance invalide. Rien n’a été modifié.');return;}
+  const w=state.activeWorkout;
+  const active=w&&!w.testMode&&['CYCLO-A','CYCLO-B'].includes(w.id)&&Number.isFinite(Number(w.started))&&parisDay(new Date(w.started))===p.date?w:null;
+  const groups=uniqueWorkouts(state.history).filter(g=>normText(g.title).includes('cyclo')&&g.start_time&&Number.isFinite(Date.parse(g.start_time))&&parisDay(new Date(g.start_time))===p.date);
+  if(groups.length>1||(active&&groups.length===1&&groups[0].start_time!==new Date(active.started).toISOString())){
+    clear();alert('Plusieurs séances Cyclo de cette date : impossible de choisir sans risquer un doublon. Aucune modification.');return;
+  }
+  const group=groups[0];
+  const title=active?.name||group?.title||'Cyclo A · Mont-Blanc';
+  let start=active?new Date(active.started).toISOString():group?.start_time;
+  const hintOnly=!start;
+  if(hintOnly){
+    // L’heure du planning est indicative, jamais présentée comme une mesure.
+    // Les données de cette date sont sur ce téléphone ; l’utilisateur confirme la création.
+    const d=new Date(p.date+'T'+p.startHint+':00+01:00');
+    if(!Number.isFinite(d.getTime())){clear();alert('Heure de séance invalide.');return;}
+    start=d.toISOString();
+  }
+  if(!confirm((hintOnly?'Aucune séance Cyclo locale trouvée. Créer une séance terminée au '+p.date+' avec début indicatif '+p.startHint+' ? Si tu as déjà une séance sur un autre appareil, annule et synchronise d’abord.':'Enregistrer la séance terminée « '+title+' » ?')+
+    '\nVélo '+p.minutes+' min · difficulté '+p.rpe+'/10 · '+p.strength.length+' exercices musculation. Les autres séances et les séries validées hors liste sont conservées.')){clear();return;}
+  const end=group?.rows?.find(r=>r.end_time)?.end_time||(active&&parisDay()===p.date?new Date().toISOString():'');
+  const base={title,start_time:start,end_time:end,description:'My Training'+(hintOnly?' — heure de début indicative':''),superset_id:'',exercise_notes:'',set_index:0,set_type:'normal',weight_kg:'',reps:0,distance_km:'',duration_seconds:'',speed_kmh:'',incline_percent:'',rpe:'',rir:'',exercise_order:1};
+  const targets=new Set(['bike',...p.strength.map(e=>cycloExerciseKey(e.name))]);
+  const existing=group?.rows||[];
+  const previousBike=existing.find(r=>cycloExerciseKey(r.exercise_title)==='bike');
+  const liveBike=active?.exercises.find(e=>cycloExerciseKey(e.name)==='bike'&&e.cardio)?.cardio;
+  const preserve=(field,live)=>previousBike?.[field]??liveBike?.[live]??'';
+  const imported=[{...base,exercise_title:'Vélo de salle',set_type:'cardio',weight_kg:0,duration_seconds:p.minutes*60,
+    distance_km:preserve('distance_km','distance'),avg_hr_bpm:preserve('avg_hr_bpm','avgHr'),
+    cadence_rpm:preserve('cadence_rpm','cadence'),avg_power_w:preserve('avg_power_w','avgPower'),
+    rpe:p.rpe,cardio_samples:p.s,exercise_notes:'Relevés ponctuels ; moyennes non déduites.'}];
+  p.strength.forEach((e,ei)=>e.sets.forEach((s,si)=>imported.push({...base,exercise_title:e.name,exercise_notes:e.note||'',
+    exercise_order:ei+2,set_index:si,set_type:s[2]!=null?'timed':s[3]!=null?'3-7':'normal',
+    weight_kg:s[1]??'',reps:s[0]??0,duration_seconds:s[2]??'',three_seven_block:s[3]??''})));
+  const extras=existing.filter(r=>!targets.has(cycloExerciseKey(r.exercise_title)));
+  if(active)active.exercises.forEach((e,ei)=>{
+    if(targets.has(cycloExerciseKey(e.name))||e.cardio||extras.some(r=>cycloExerciseKey(r.exercise_title)===cycloExerciseKey(e.name)))return;
+    e.sets.filter(s=>s.done&&(num(s.reps)>0||num(s.durationSeconds)>0)).forEach((s,si)=>extras.push(serializeOtherCycloSet(e,s,si,p.strength.length+2+ei,base)));
+  });
+  const all=imported.concat(extras);
+  if(group)state.history=state.history.filter(r=>!((r.title||'')===group.title&&(r.start_time||'')===group.start_time));
+  state.history=all.concat(state.history);
+  const summary={title,start,end,completedSets:all.filter(r=>r.set_type!=='cardio').length,completedCardio:all.filter(r=>r.set_type==='cardio').length,exerciseOrder:[...new Set(all.map(r=>r.exercise_title))]};
+  const priorIndex=state.sessions.findIndex(s=>s.start===start&&s.title===title);
+  if(priorIndex>=0)state.sessions[priorIndex]={...state.sessions[priorIndex],...summary};else state.sessions.unshift(summary);
+  if(active){state.activeWorkout=null;clearInterval(workoutTick);}
+  if(active||!group){
+    const ids=state.program?.sessions?.map(s=>s.id)||[];
+    const i=ids.indexOf(active?.id||'CYCLO-A');
+    if(i>=0&&ids.length)state.nextSessionId=ids[(i+1)%ids.length];
+  }
+  // Aucun calcul automatique de progression à partir de charges/ressentis incomplets.
+  save();clear();renderProgram();renderHome();
+  if(!state.activeWorkout){showView('historyView');openWorkoutDetail(title+'|'+start);}
+  alert('Séance complète enregistrée. Les relevés du vélo, les séries et le gainage sont dans l’historique.');
+}
 function handleBikeImport(){
+  if(location.hash.startsWith('#cyclo-import=')){handleCycloImport();return;}
   if(!location.hash.startsWith('#velo-import='))return;
   const payload=parseBikeImport(location.hash);
   const clear=()=>history.replaceState(null,'',location.pathname+location.search);
