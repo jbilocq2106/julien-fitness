@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "updated": "2026-12-18",
   "weekly_note": "Priorité à l’endurance et à la récupération. Alterner A et B, sans cumuler les méthodes.",
   "sessions": [
@@ -92,7 +92,7 @@
           "superset": "B"
         },
         {
-          "name": "Extension triceps au-dessus de la tête à la poulie",
+          "name": "Extension triceps à la poulie haute, barre V",
           "sets": [
             {
               "reps": "12–15",
@@ -104,7 +104,7 @@
             }
           ],
           "rest": 75,
-          "note": "Facultatif. Si le mouvement gêne tes épaules, ne le force pas.",
+          "note": "Facultatif. Garde les coudes près du corps et deux répétitions en réserve.",
           "superset": "B"
         }
       ]
@@ -196,7 +196,7 @@
           "superset": "B"
         },
         {
-          "name": "Extension triceps au-dessus de la tête à la poulie",
+          "name": "Extension triceps à la poulie haute, barre V",
           "sets": [
             {
               "reps": "12–15",
@@ -208,7 +208,7 @@
             }
           ],
           "rest": 75,
-          "note": "Facultatif. Si le mouvement gêne tes épaules, ne le force pas.",
+          "note": "Facultatif. Garde les coudes près du corps et deux répétitions en réserve.",
           "superset": "B"
         }
       ]
