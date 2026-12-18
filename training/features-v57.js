@@ -20,6 +20,7 @@ function mtRangeAverage(text){
 }
 
 function mtCardioMinutes(e){
+  if(mtParseNumber(e?.cardioDuration)>0)return mtParseNumber(e.cardioDuration);
   const reps=e?.sets?.[0]?.reps||'';
   const s=String(reps).toLowerCase();
   if(s.includes('min'))return mtRangeAverage(s);
@@ -142,6 +143,10 @@ function mtAdaptSession(session,targetMinutes){
       const next=Math.max(minCardio,Math.round(current-need));
       if(next<current){
         changes.cardioMinutesRemoved+=Math.round(current-next);
+        if(cardio.cardioDuration){
+          cardio.cardioDuration=next;
+          if(normText(cardio.name)==='velo de salle')cardio.note=`Durée adaptée : ${next} min. Échauffement et retour au calme faciles ; bloc central à allure de conversation.`;
+        }
         if(cardio.sets?.[0])cardio.sets[0].reps=`${next} min`;
         cardio.note=String(cardio.note||'').replace(/\d+\s*[–-]\s*\d+\s*min/i,`${next} min`);
       }

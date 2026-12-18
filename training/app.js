@@ -179,7 +179,7 @@ function exerciseIllustration(type){
   }
 }
 
-function isCardioName(name){return normText(name).includes('tapis')}
+function isCardioName(name){const n=normText(name);return n.includes('tapis')||n==='velo de salle'}
 function videoUrlForExercise(name){
   const q=`${name} technique musculation exécution correcte`;
   return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
@@ -463,7 +463,7 @@ function renderProgram(){
 }function startWorkout(id,testMode=false){
   const s=getSession(id); if(!s)return;
   const groups={};
-  s.exercises.forEach(e=>{if(e.superset)groups[e.superset]=['S7','S8'].includes(s.id);});
+  s.exercises.forEach(e=>{if(e.superset)groups[e.superset]=['S7','S8','CYCLO-A','CYCLO-B'].includes(s.id);});
   state.activeWorkout={
     id:s.id,name:s.name,started:Date.now(),testMode:!!testMode,supersetEnabled:groups,
     exercises:s.exercises.map(e=>({
@@ -521,13 +521,13 @@ function renderWorkout(){
       </div>
 
       ${e.superset?`<div class="superset-note">${w.supersetEnabled?.[e.superset]?'Superset actif : le repos démarre après le 2e exercice.':'Superset proposé, mais facultatif.'}</div>`:''}
-      ${e.sets.some(s=>s.dropSet)?"<div class=\"exercise-note\">DROPSET : réduire la charge d’environ 25 %, puis 45 % par rapport à la dernière série, enchaîner sans pause. Ajuster selon les paliers de la machine.</div>":''}
+      ${e.sets.some(s=>s.dropSet)?(w.id.startsWith('CYCLO-')?"<div class=\"exercise-note\">DROPSET : une seule baisse de 25 % après la dernière série, sans pause.</div>":"<div class=\"exercise-note\">DROPSET : réduire la charge d’environ 25 %, puis 45 % par rapport à la dernière série, enchaîner sans pause. Ajuster selon les paliers de la machine.</div>"):''}
       ${exerciseInfoCard(e)}
 
       ${cardio?`
         <div class="cardio-grid" data-e="${ei}">
-          <label>Inclinaison %<input inputmode="decimal" data-cardio="incline" value="${esc(e.cardio?.incline||'')}" placeholder="12"></label>
-          <label>Vitesse km/h<input inputmode="decimal" data-cardio="speed" value="${esc(e.cardio?.speed||'')}" placeholder="5,5"></label>
+          ${normText(e.name)==='velo de salle'?'':`<label>Inclinaison %<input inputmode="decimal" data-cardio="incline" value="${esc(e.cardio?.incline||'')}" placeholder="12"></label>
+          <label>Vitesse km/h<input inputmode="decimal" data-cardio="speed" value="${esc(e.cardio?.speed||'')}" placeholder="5,5"></label>`}
           <label>Durée min<input inputmode="decimal" data-cardio="duration" value="${esc(e.cardio?.duration||'')}" placeholder="40"></label>
           <label>Distance km<input inputmode="decimal" data-cardio="distance" value="${esc(e.cardio?.distance||'')}" placeholder="3,7"></label>
            <label>FC moyenne (bpm)<input type="number" inputmode="numeric" min="40" max="230" data-cardio="avgHr" value="${esc(e.cardio?.avgHr||'')}" placeholder="facultatif"></label>
@@ -633,7 +633,7 @@ document.getElementById('finishWorkoutBtn').onclick=()=>{
   const changes=recalculateProgressionFromWorkout(w);
   state.sessions.unshift({title,start:start.toISOString(),end:end.toISOString(),completedSets,completedCardio,exerciseOrder:w.exercises.map(e=>e.name)});
   // Les séances spéciales à la demande ne perturbent jamais la rotation S1–S4.
-  const ids=state.program.sessions.filter(s=>/^S[1-4]$/.test(s.id)).map(s=>s.id);
+  const ids=state.program.sessions.filter(s=>/^S[1-4]$|^CYCLO-[AB]$/.test(s.id)).map(s=>s.id);
   const idx=ids.indexOf(w.id);
   if(idx>=0)state.nextSessionId=ids[(idx+1)%ids.length];
   state.activeWorkout=null;save();clearInterval(workoutTick);applyProgressionOverrides();renderProgram();renderHome();showView('homeView');

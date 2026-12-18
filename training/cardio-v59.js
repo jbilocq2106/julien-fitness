@@ -108,6 +108,7 @@ function mtStartCardioSession(id,testMode=false){
 window.mtStartCardioSession=mtStartCardioSession;
 
 function mtRenderCardioProgram(){
+  if(state.program?.hideStandaloneCardio)return;
   const host=document.getElementById('programCards');
   if(!host||document.getElementById('mtCardioProgram'))return;
   const section=document.createElement('div');

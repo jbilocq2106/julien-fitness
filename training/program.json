@@ -1,179 +1,64 @@
 {
   "version": 20,
-  "updated": "2026-11-27",
-  "weekly_note": "3 séances ~90 min avec tapis 30–45 min, plus Full Body intensif hebdomadaire selon récupération. S1 déjà réalisée le 02/11 (historique conservé) ; commencer S2 le 03/11. Charges indicatives ; éviter extension au-dessus de la tête et soulevé de terre.",
+  "updated": "2026-12-18",
+  "weekly_note": "Priorité à l’endurance et à la récupération. Alterner A et B, sans cumuler les méthodes.",
   "sessions": [
     {
-      "id": "S1",
-      "name": "Séance 1 — Pecs / Triceps / Abdos",
-      "focus": "Pectoraux, bras, abdos",
-      "day_hint": "Flexible",
+      "id": "CYCLO-A",
+      "name": "Cyclo A · Vélo, pecs et bras — Dropset",
+      "focus": "35 min de vélo facile, puis pecs et bras",
+      "day_hint": "Alterner A et B. Si fatigue : méthode classique.",
       "exercises": [
+        {
+          "name": "Vélo de salle",
+          "sets": [],
+          "rest": 0,
+          "cardioDuration": 35,
+          "note": "8 min très faciles, 22 min à 3–4/10 (conversation possible), 5 min très faciles. Si tu es fatigué : 25 min au total. Spinning ou vélo droit, sans sprint."
+        },
         {
           "name": "Pec Fly à la machine",
           "sets": [
             {
-              "reps": "12",
-              "weight": 0
+              "reps": "10–15",
+              "weight": null
             },
             {
-              "reps": "12",
-              "weight": 0
+              "reps": "10–15",
+              "weight": null
             },
             {
-              "reps": "10–12",
-              "weight": 0
+              "reps": "10–15",
+              "weight": null
             }
           ],
-          "rest": 90,
-          "coachOrder": 1
+          "rest": 75,
+          "note": "Mouvement contrôlé ; garde deux répétitions en réserve."
         },
         {
-          "name": "Développé incliné haltères",
+          "name": "Curl haltères",
           "sets": [
             {
               "reps": "10–12",
-              "weight": 16
+              "weight": null
             },
             {
               "reps": "10–12",
-              "weight": 16
+              "weight": null
             },
             {
               "reps": "10–12",
-              "weight": 16
+              "weight": null
             }
           ],
-          "rest": 90,
-          "note": "Banc à 30° par rapport au sol (15–30° selon les épaules). Coudes légèrement rentrés, omoplates stables ; RIR 1–2.",
-          "coachOrder": 2
-        },
-        {
-          "name": "Écartés poulie vis-à-vis",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": 18
-            },
-            {
-              "reps": "12–15",
-              "weight": 18
-            },
-            {
-              "reps": "12–15",
-              "weight": 18
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 3
+          "rest": 75,
+          "note": "Garde deux répétitions en réserve.",
+          "superset": "A"
         },
         {
           "name": "Extension triceps corde",
           "sets": [
             {
-              "reps": "12–15",
-              "weight": 32
-            },
-            {
-              "reps": "10–12",
-              "weight": 36
-            },
-            {
-              "reps": "10–12",
-              "weight": 36
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 4
-        },
-        {
-          "name": "Curl poulie basse corde",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": 27
-            },
-            {
-              "reps": "12–15",
-              "weight": 32
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 5
-        },
-        {
-          "name": "Crunch poulie",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": 64
-            },
-            {
-              "reps": "12–15",
-              "weight": 64
-            },
-            {
-              "reps": "12–15",
-              "weight": 64
-            }
-          ],
-          "rest": 45,
-          "coachOrder": 6
-        },
-        {
-          "name": "Pallof press",
-          "sets": [
-            {
-              "reps": "10–12/côté",
-              "weight": null
-            },
-            {
-              "reps": "10–12/côté",
-              "weight": null
-            }
-          ],
-          "rest": 45,
-          "coachOrder": 7
-        },
-        {
-          "name": "Vacuum / transverse",
-          "sets": [
-            {
-              "reps": "20–30 s",
-              "weight": 0
-            },
-            {
-              "reps": "20–30 s",
-              "weight": 0
-            }
-          ],
-          "rest": 30,
-          "coachOrder": 8
-        },
-        {
-          "name": "Tapis incliné",
-          "sets": [
-            {
-              "reps": "30–45 min",
-              "weight": 0
-            }
-          ],
-          "rest": 0,
-          "note": "5,5 km/h ; inclinaison initiale environ 10 % si confortable. Cible 125–140 bpm (préférence 130–135) ; adapter pente par paliers de 1 % toutes les 2–3 min, réduire si >140, ralentir si >150. Rester capable de parler. Pas de perte abdominale localisée.",
-          "coachOrder": 9
-        }
-      ]
-    },
-    {
-      "id": "S2",
-      "name": "Séance 2 — Dos / Biceps / Abdos",
-      "focus": "Dos, biceps congestion, abdos",
-      "day_hint": "Flexible",
-      "exercises": [
-        {
-          "name": "Rowing poitrine appuyée",
-          "sets": [
-            {
               "reps": "10–12",
               "weight": null
             },
@@ -186,363 +71,78 @@
               "weight": null
             }
           ],
-          "rest": 90,
-          "note": "Banc à 45° (possible 30–45°) si version avec haltères : poitrine plaquée, nuque neutre, coudes vers les hanches. Préserve les lombaires.",
-          "coachOrder": 1
-        },
-        {
-          "name": "Rowing poulie assis",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": 39
-            },
-            {
-              "reps": "10–12",
-              "weight": 52
-            },
-            {
-              "reps": "10–12",
-              "weight": 59
-            }
-          ],
-          "rest": 90,
-          "coachOrder": 2
-        },
-        {
-          "name": "Face pull corde",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": null
-            },
-            {
-              "reps": "12–15",
-              "weight": null
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 3
-        },
-        {
-          "name": "Curl pupitre machine",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": 23
-            },
-            {
-              "reps": "10–14",
-              "weight": 27
-            },
-            {
-              "reps": "10–14",
-              "weight": 27
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 4
+          "rest": 75,
+          "note": "Sur la dernière série seulement : baisse de 25 %, puis 6–10 répétitions propres. Si tu es fatigué, choisis Classique avant de commencer.",
+          "superset": "A"
         },
         {
           "name": "Curl marteau haltères",
-          "coachOrder": 5,
-          "sets": [
-            {
-              "reps": "10–12",
-              "weight": 12
-            },
-            {
-              "reps": "10–12",
-              "weight": 14
-            },
-            {
-              "reps": "10–12",
-              "weight": 14
-            }
-          ],
-          "rest": 75,
-          "note": "Historique connu : jusqu'à 16 kg par haltère (03/08/2026), répétitions non vérifiées. Départ 12/14/14 kg ; tenter 16 kg uniquement si 14 kg passent proprement sans élan et avec 1–2 répétitions en réserve."
-        },
-        {
-          "name": "Extension triceps corde",
           "sets": [
             {
               "reps": "12–15",
-              "weight": 32
+              "weight": null
             },
             {
-              "reps": "10–12",
-              "weight": 36
+              "reps": "12–15",
+              "weight": null
             }
           ],
-          "rest": 60,
-          "coachOrder": 6
+          "rest": 75,
+          "note": "Facultatif si tu manques de temps ou d’énergie.",
+          "superset": "B"
         },
         {
-          "name": "Relevés de genoux chaise romaine",
+          "name": "Extension triceps au-dessus de la tête à la poulie",
           "sets": [
             {
-              "reps": "10–15",
-              "weight": 0
+              "reps": "12–15",
+              "weight": null
             },
             {
-              "reps": "10–15",
-              "weight": 0
-            },
-            {
-              "reps": "10–15",
-              "weight": 0
+              "reps": "12–15",
+              "weight": null
             }
           ],
-          "rest": 45,
-          "coachOrder": 7
-        },
-        {
-          "name": "Planche RKC",
-          "sets": [
-            {
-              "reps": "20–30 s",
-              "weight": 0
-            },
-            {
-              "reps": "20–30 s",
-              "weight": 0
-            }
-          ],
-          "rest": 45,
-          "coachOrder": 8
-        },
-        {
-          "name": "Tapis incliné",
-          "sets": [
-            {
-              "reps": "30–45 min",
-              "weight": 0
-            }
-          ],
-          "rest": 0,
-          "note": "5,5 km/h ; inclinaison initiale environ 10 % si confortable. Cible 125–140 bpm (préférence 130–135) ; adapter pente par paliers de 1 % toutes les 2–3 min, réduire si >140, ralentir si >150. Rester capable de parler. Pas de perte abdominale localisée.",
-          "coachOrder": 9
+          "rest": 75,
+          "note": "Facultatif. Si le mouvement gêne tes épaules, ne le force pas.",
+          "superset": "B"
         }
       ]
     },
     {
-      "id": "S3",
-      "name": "Séance 3 — Pecs / Épaules / Bras / Abdos",
-      "focus": "Tous les angles des pectoraux, bras et abdos",
-      "day_hint": "Flexible",
+      "id": "CYCLO-B",
+      "name": "Cyclo B · Vélo, pecs et bras — 3-7",
+      "focus": "35 min de vélo facile, puis pecs et bras",
+      "day_hint": "Alterner A et B. Si fatigue : méthode classique.",
       "exercises": [
         {
-          "name": "Développé incliné haltères",
-          "sets": [
-            {
-              "reps": "10–12",
-              "weight": 16
-            },
-            {
-              "reps": "10–12",
-              "weight": 16
-            },
-            {
-              "reps": "10–12",
-              "weight": 16
-            }
-          ],
-          "rest": 90,
-          "note": "Banc à 30° par rapport au sol (15–30° selon les épaules). Coudes légèrement rentrés, omoplates stables ; RIR 1–2.",
-          "coachOrder": 1
+          "name": "Vélo de salle",
+          "sets": [],
+          "rest": 0,
+          "cardioDuration": 35,
+          "note": "8 min très faciles, 22 min à 3–4/10 (conversation possible), 5 min très faciles. Si tu es fatigué : 25 min au total. Spinning ou vélo droit, sans sprint."
         },
         {
           "name": "Pec Fly à la machine",
           "sets": [
             {
-              "reps": "12",
-              "weight": 0
+              "reps": "10–15",
+              "weight": null
             },
             {
-              "reps": "12",
-              "weight": 0
+              "reps": "10–15",
+              "weight": null
             },
             {
-              "reps": "10–12",
-              "weight": 0
-            }
-          ],
-          "rest": 90,
-          "coachOrder": 2
-        },
-        {
-          "name": "Écartés poulie vis-à-vis",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": 18
-            },
-            {
-              "reps": "12–15",
-              "weight": 18
-            },
-            {
-              "reps": "12–15",
-              "weight": 18
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 3
-        },
-        {
-          "name": "Élévations latérales",
-          "sets": [
-            {
-              "reps": "10–12",
-              "weight": 7
-            },
-            {
-              "reps": "12–15",
-              "weight": 6
-            },
-            {
-              "reps": "12–15",
-              "weight": 6
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 4
-        },
-        {
-          "name": "Curl incliné haltères",
-          "coachOrder": 5,
-          "sets": [
-            {
-              "reps": "10–12",
-              "weight": 10
-            },
-            {
-              "reps": "10–12",
-              "weight": 12
-            },
-            {
-              "reps": "10–12",
-              "weight": 12
+              "reps": "10–15",
+              "weight": null
             }
           ],
           "rest": 75,
-          "note": "Tu as déjà effectué ce curl. Les 10/12/12 kg sont provisoires tant que la charge exacte n’a pas été retrouvée ; MyTraining recherchera automatiquement les séries enregistrées dans l’historique local ou synchronisé. Banc à 45°, coudes fixes, 1–2 répétitions en réserve."
+          "note": "Mouvement contrôlé ; garde deux répétitions en réserve."
         },
         {
-          "name": "Extension triceps corde",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": 32
-            },
-            {
-              "reps": "10–12",
-              "weight": 36
-            },
-            {
-              "reps": "10–12",
-              "weight": 36
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 6
-        },
-        {
-          "name": "Crunch poulie",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": 64
-            },
-            {
-              "reps": "12–15",
-              "weight": 64
-            },
-            {
-              "reps": "12–15",
-              "weight": 64
-            }
-          ],
-          "rest": 45,
-          "coachOrder": 7
-        },
-        {
-          "name": "Dead bug + expiration complète",
-          "sets": [
-            {
-              "reps": "8–10/côté",
-              "weight": 0
-            },
-            {
-              "reps": "8–10/côté",
-              "weight": 0
-            }
-          ],
-          "rest": 45,
-          "coachOrder": 8
-        },
-        {
-          "name": "Tapis incliné",
-          "sets": [
-            {
-              "reps": "30–45 min",
-              "weight": 0
-            }
-          ],
-          "rest": 0,
-          "note": "5,5 km/h ; inclinaison initiale environ 10 % si confortable. Cible 125–140 bpm (préférence 130–135) ; adapter pente par paliers de 1 % toutes les 2–3 min, réduire si >140, ralentir si >150. Rester capable de parler. Pas de perte abdominale localisée.",
-          "coachOrder": 9
-        }
-      ]
-    },
-    {
-      "id": "S4",
-      "name": "Séance 4 — Full Body intensif",
-      "focus": "Full body intense mais contrôlé",
-      "day_hint": "Flexible",
-      "exercises": [
-        {
-          "name": "Presse à cuisses",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": 80
-            },
-            {
-              "reps": "12",
-              "weight": 80
-            },
-            {
-              "reps": "10–12",
-              "weight": 80
-            }
-          ],
-          "rest": 90,
-          "note": "Pas de soulevé de terre.",
-          "coachOrder": 1
-        },
-        {
-          "name": "Pec Fly à la machine",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": 0
-            },
-            {
-              "reps": "12",
-              "weight": 0
-            },
-            {
-              "reps": "10–12",
-              "weight": 0
-            }
-          ],
-          "rest": 90,
-          "coachOrder": 2
-        },
-        {
-          "name": "Rowing poitrine appuyée",
+          "name": "Curl haltères",
           "sets": [
             {
               "reps": "10–12",
@@ -555,170 +155,16 @@
             {
               "reps": "10–12",
               "weight": null
-            }
-          ],
-          "rest": 90,
-          "note": "Banc à 45° (possible 30–45°) si version avec haltères : poitrine plaquée, nuque neutre, coudes vers les hanches. Préserve les lombaires.",
-          "coachOrder": 3
-        },
-        {
-          "name": "Leg Curl assis",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": 39
-            },
-            {
-              "reps": "10–12",
-              "weight": 45
-            },
-            {
-              "reps": "10–12",
-              "weight": 52
             }
           ],
           "rest": 75,
-          "coachOrder": 4
-        },
-        {
-          "name": "Élévations latérales",
-          "sets": [
-            {
-              "reps": "10–12",
-              "weight": 7
-            },
-            {
-              "reps": "12–15",
-              "weight": 6
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 5
-        },
-        {
-          "name": "Curl poulie basse corde",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": 27
-            },
-            {
-              "reps": "12–15",
-              "weight": 32
-            },
-            {
-              "reps": "12–15",
-              "weight": 32
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 6,
-          "superset": "A"
-        },
-        {
-          "name": "Extension triceps corde",
-          "sets": [
-            {
-              "reps": "12–15",
-              "weight": 32
-            },
-            {
-              "reps": "10–12",
-              "weight": 36
-            },
-            {
-              "reps": "10–12",
-              "weight": 36
-            }
-          ],
-          "rest": 60,
-          "coachOrder": 7,
-          "superset": "A"
-        },
-        {
-          "name": "Pallof press",
-          "sets": [
-            {
-              "reps": "10–12/côté",
-              "weight": null
-            },
-            {
-              "reps": "10–12/côté",
-              "weight": null
-            }
-          ],
-          "rest": 45,
-          "coachOrder": 8
-        },
-        {
-          "name": "Tapis incliné",
-          "sets": [
-            {
-              "reps": "30–45 min",
-              "weight": 0
-            }
-          ],
-          "rest": 0,
-          "note": "5,5 km/h ; inclinaison initiale environ 10 % si confortable. Cible 125–140 bpm (préférence 130–135) ; adapter pente par paliers de 1 % toutes les 2–3 min, réduire si >140, ralentir si >150. Rester capable de parler. Pas de perte abdominale localisée.",
-          "coachOrder": 9
-        }
-      ]
-    },
-    {
-      "id": "S5",
-      "name": "Séance 5 — Haut du corps intensif Drop set / 3-7 (27/11)",
-      "focus": "60 min musculation : bras, abdos, pecs et épaules ; 30–45 min cardio",
-      "day_hint": "Spéciale 27/11/2026",
-      "exercises": [
-        {
-          "name": "Curl poulie basse corde",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": 27
-            },
-            {
-              "reps": "10–12",
-              "weight": 27
-            },
-            {
-              "reps": "10–12",
-              "weight": 27
-            }
-          ],
-          "rest": 60,
-          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
-          "coachOrder": 1
+          "note": "Un seul bloc : 3, 4, 5, 6, 7 répétitions à charge constante ; 15 secondes entre les mini-séries. Commence plus léger que sur tes séries habituelles. Si tu es fatigué, choisis Classique."
         },
         {
           "name": "Extension triceps corde",
           "sets": [
             {
               "reps": "10–12",
-              "weight": 32
-            }
-          ],
-          "rest": 90,
-          "note": "Charge constante, 15 secondes entre paliers. 1 cycle, éventuellement 2 si temps et récupération le permettent. Ne pas rechercher un maximum.",
-          "coachOrder": 2
-        },
-        {
-          "name": "Curl incliné haltères",
-          "sets": [
-            {
-              "reps": "10–12",
-              "weight": 10
-            }
-          ],
-          "rest": 90,
-          "note": "Charge constante, 15 secondes entre paliers. 1 cycle, éventuellement 2 si temps et récupération le permettent. Ne pas rechercher un maximum.",
-          "coachOrder": 3
-        },
-        {
-          "name": "Extension triceps barre poulie haute",
-          "sets": [
-            {
-              "reps": "12",
               "weight": null
             },
             {
@@ -730,64 +176,11 @@
               "weight": null
             }
           ],
-          "rest": 60,
-          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
-          "coachOrder": 4
+          "rest": 75,
+          "note": "Séries classiques. Garde deux répétitions en réserve."
         },
         {
-          "name": "Pec Fly à la machine",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": null
-            },
-            {
-              "reps": "10–12",
-              "weight": null
-            },
-            {
-              "reps": "10–12",
-              "weight": null
-            }
-          ],
-          "rest": 60,
-          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
-          "coachOrder": 5
-        },
-        {
-          "name": "Chest press machine",
-          "sets": [
-            {
-              "reps": "10–12",
-              "weight": null
-            }
-          ],
-          "rest": 90,
-          "note": "Charge constante, 15 secondes entre paliers. 1 cycle, éventuellement 2 si temps et récupération le permettent. Ne pas rechercher un maximum.",
-          "coachOrder": 6
-        },
-        {
-          "name": "Élévations latérales",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": 6
-            },
-            {
-              "reps": "10–12",
-              "weight": 6
-            },
-            {
-              "reps": "10–12",
-              "weight": 6
-            }
-          ],
-          "rest": 60,
-          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
-          "coachOrder": 7
-        },
-        {
-          "name": "Curl inversé avant-bras",
+          "name": "Curl marteau haltères",
           "sets": [
             {
               "reps": "12–15",
@@ -798,72 +191,28 @@
               "weight": null
             }
           ],
-          "rest": 45,
-          "coachOrder": 8
+          "rest": 75,
+          "note": "Facultatif si tu manques de temps ou d’énergie.",
+          "superset": "B"
         },
         {
-          "name": "Crunch poulie",
-          "sets": [
-            {
-              "reps": "12",
-              "weight": 64
-            },
-            {
-              "reps": "10–12",
-              "weight": 64
-            },
-            {
-              "reps": "10–12",
-              "weight": 64
-            }
-          ],
-          "rest": 60,
-          "note": "Drop set sur la dernière série seulement ; réductions calculées depuis la charge initiale. Technique stricte.",
-          "coachOrder": 9
-        },
-        {
-          "name": "Relevés de genoux chaise romaine",
+          "name": "Extension triceps au-dessus de la tête à la poulie",
           "sets": [
             {
               "reps": "12–15",
-              "weight": 0
+              "weight": null
             },
             {
               "reps": "12–15",
-              "weight": 0
+              "weight": null
             }
           ],
-          "rest": 45,
-          "coachOrder": 10
-        },
-        {
-          "name": "Gainage",
-          "sets": [
-            {
-              "reps": "40 s",
-              "weight": 0
-            },
-            {
-              "reps": "40 s",
-              "weight": 0
-            }
-          ],
-          "rest": 45,
-          "coachOrder": 11
-        },
-        {
-          "name": "Tapis incliné",
-          "sets": [
-            {
-              "reps": "30–45 min",
-              "weight": 0
-            }
-          ],
-          "rest": 0,
-          "note": "Environ 5,5 km/h, inclinaison adaptée, cible 125–140 bpm. 5 min progressives et 5 min retour au calme.",
-          "coachOrder": 12
+          "rest": 75,
+          "note": "Facultatif. Si le mouvement gêne tes épaules, ne le force pas.",
+          "superset": "B"
         }
       ]
     }
-  ]
+  ],
+  "hideStandaloneCardio": true
 }

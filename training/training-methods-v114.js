@@ -4,6 +4,8 @@
 'use strict';
 const VERSION='v114';
 const DESIGN={
+ 'CYCLO-A':[['Extension triceps corde','drop']],
+ 'CYCLO-B':[['Curl haltères','37']],
  S1:[['Pec Fly à la machine','drop'],['Écartés poulie vis-à-vis','37'],['Extension triceps corde','drop'],['Curl poulie basse corde','37']],
  S2:[['Face pull corde','drop'],['Curl pupitre machine','37'],['Curl marteau haltères','37'],['Extension triceps corde','drop']],
  S3:[['Pec Fly à la machine','drop'],['Écartés poulie vis-à-vis','37'],['Élévations latérales','drop'],['Curl incliné haltères','37'],['Extension triceps corde','drop']],
@@ -14,7 +16,7 @@ const LABELS={classic:'Classique',drop:'Dropset','37':'3/7'};
 function recommendation(id,name){
  const pair=(DESIGN[id]||[]).find(x=>x[0]===name);
  if(!pair)return null;
- if(id==='S5')return pair[1];
+ if(id==='S5'||id.startsWith('CYCLO-'))return pair[1];
  const session=state.program?.sessions?.find(s=>s.id===id);
  const count=session?(state.sessions||[]).filter(s=>s.title===session.name).length:0;
  return count%2?(pair[1]==='drop'?'37':'drop'):pair[1];
@@ -40,8 +42,10 @@ function build(e,method){
   const weight=base>0?Math.round(base*(isS5?1:.75)*2)/2:null;
   e.sets=[3,4,5,6,7].map((reps,idx)=>fresh(idx,reps,weight,{threeSeven:true}));
  }else if(method==='drop'){
-  e.sets=normal.concat([.75,isS5?.60:.55].map((ratio,idx)=>fresh(
-    normal.length+idx,'8–10',base>0?Math.round(base*ratio*2)/2:null,
+  const cyclo=state.activeWorkout?.id?.startsWith('CYCLO-');
+  const ratios=cyclo?[.75]:[.75,isS5?.60:.55];
+  e.sets=normal.concat(ratios.map((ratio,idx)=>fresh(
+    normal.length+idx,cyclo?'6–10':'8–10',base>0?Math.round(base*ratio*2)/2:null,
     {dropSet:true,dropRatio:ratio}
   )));
  }else e.sets=normal;
@@ -104,7 +108,7 @@ function decorateWorkout(){
   label.appendChild(select);bar.appendChild(label);
   const help=document.createElement('span');
   help.textContent=ex.mtMethod==='37'?'3, 4, 5, 6, 7 répétitions ; 15 s de repos ; charge constante à ajuster':
-    ex.mtMethod==='drop'?'Dernière série puis deux baisses de charge sans repos':
+    ex.mtMethod==='drop'?(w.id.startsWith('CYCLO-')?'Dernière série puis une baisse de 25 % sans repos':'Dernière série puis deux baisses de charge sans repos'):
     'Récupération habituelle';
   bar.appendChild(help);
   const guide=card.querySelector('.exercise-guide');

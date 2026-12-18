@@ -61,7 +61,7 @@
 
   function applySuggestedOrder(){
     (state.program?.sessions||[]).forEach(session=>{
-      session.exercises=orderedExercises(session.exercises);
+      if(!session.id?.startsWith('CYCLO-'))session.exercises=orderedExercises(session.exercises);
     });
   }
 
